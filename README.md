@@ -10,7 +10,7 @@
 
 <br/>
 
-[![Download for Android](https://img.shields.io/badge/Download-Android-f5a623?style=for-the-badge&labelColor=0d1117&logo=android&logoColor=white)](https://github.com/JayJJJPatel/resonant-releases/releases/latest)
+[![Download for Android, TV and Linux](https://img.shields.io/badge/Download-Android%20%C2%B7%20TV%20%C2%B7%20Linux-f5a623?style=for-the-badge&labelColor=0d1117)](https://github.com/JayJJJPatel/resonant-releases/releases/latest)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-f5a623?style=for-the-badge&labelColor=0d1117)](#free-software)
 [![No telemetry](https://img.shields.io/badge/telemetry-none-f5a623?style=for-the-badge&labelColor=0d1117)](#privacy)
 
@@ -24,8 +24,9 @@
 
 ## What is Resonant?
 
-A music player for Android that puts YouTube Music, Spotify, your own music files, your Navidrome or
-Jellyfin server and free lossless music from the Internet Archive in **one app**.
+A music player for Android phones, Android TV and Linux that puts YouTube Music, Spotify, your own
+music files, your Navidrome or Jellyfin server and free lossless music from the Internet Archive in
+**one app**.
 
 When a song is lossless, Resonant can send it to your USB DAC **exactly as it was recorded**: no EQ,
 no volume processing, no resampling. You don't have to take that on trust: the **signal path** shows
@@ -42,24 +43,31 @@ the codec, sample rate, bit depth, output device and every processing step, live
 
 ## Install
 
-1. Open the [latest release](https://github.com/JayJJJPatel/resonant-releases/releases/latest) and
-   download `Resonant-<version>.apk`.
-2. Open it on your phone. Android asks once to allow "Install unknown apps" for your browser or
-   Files app: allow it, then tap **Install**.
-3. Optional: check the download. The release lists the APK's SHA-256 in `Resonant-<version>.apk.sha256`.
+Every file is on the [latest release](https://github.com/JayJJJPatel/resonant-releases/releases/latest),
+each with a `.sha256` file next to it, so you can check the download.
 
-Needs Android 8.0 or newer.
+| Device | File | How |
+|---|---|---|
+| 📱 Android phone (8.0 or newer) | `Resonant-<version>.apk` | Open it on the phone. Android asks once to allow "Install unknown apps" for your browser or Files app: allow it, then tap **Install**. |
+| 📺 Android TV (8.0 or newer) | `Resonant-TV-<version>.apk` | Easiest with [Obtainium](https://github.com/ImranR98/Obtainium) on the TV (see Updates), or copy the APK over and open it with a file manager. |
+| 🐧 Linux (Ubuntu 24.04 or newer) | `Resonant-Linux-<version>-amd64.deb` | `sudo apt install ./Resonant-Linux-<version>-amd64.deb`. It brings libmpv2, which plays the audio. |
 
 ## Updates
 
-You only install once. When a new version is out, Resonant shows a notification: tap **Download**, and
-it downloads in the background, even with the app closed. Then tap **Install**. Every update is checked
-twice before it installs:
+**Phone:** you only install once. When a new version is out, Resonant shows a notification: tap
+**Download**, and it downloads in the background, even with the app closed. Then tap **Install**.
+Every phone update is checked twice before it installs:
 
 - The update file is signed with Resonant's own update key, and the app ignores anything else.
 - The APK must carry the same signing key as the app you have.
 
 You can turn the automatic check off in **Settings › About › Updates**.
+
+**TV:** in Obtainium, add `https://github.com/JayJJJPatel/resonant-releases` (no account or token needed)
+and set the APK filter to `Resonant-TV-[0-9].*\.apk$`. Obtainium then offers each new version.
+
+**Linux:** download the new `.deb` and install it the same way; it replaces the old version and keeps
+your settings.
 
 ---
 
@@ -67,7 +75,7 @@ You can turn the automatic check off in **Settings › About › Updates**.
 
 - No analytics, crash reporters or ad SDKs.
 - The update check sends no version, device or account: every copy sends the same request to this page.
-- Sign-ins for streaming services stay on your phone, encrypted.
+- Sign-ins for streaming services stay on your device, encrypted.
 
 ## <a id="free-software"></a>Free software
 
