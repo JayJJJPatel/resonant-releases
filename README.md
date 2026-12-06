@@ -54,20 +54,24 @@ each with a `.sha256` file next to it, so you can check the download.
 
 ## Updates
 
-**Phone:** you only install once. When a new version is out, Resonant shows a notification: tap
-**Download**, and it downloads in the background, even with the app closed. Then tap **Install**.
-Every phone update is checked twice before it installs:
+You only install once. On the phone and on Linux, Resonant looks for a new version once a day and
+tells you when one is out. You can turn that check off in **Settings › About › Updates**.
+
+**Phone:** a notification appears. Tap **Download**, and it downloads in the background, even with the
+app closed. Then tap **Install**.
+
+**Linux:** a card appears in the Resonant window. Tap **Download**: the new `.deb` goes to your
+Downloads folder and is checked. Then tap **Install** and enter your password. You can also install a
+new `.deb` by hand, the same way as the first time; it replaces the old version and keeps your settings.
+
+Every phone and Linux update is checked before it installs:
 
 - The update file is signed with Resonant's own update key, and the app ignores anything else.
-- The APK must carry the same signing key as the app you have.
-
-You can turn the automatic check off in **Settings › About › Updates**.
+- The download must match that signed file exactly. On the phone, the APK must also carry the same
+  signing key as the app you have.
 
 **TV:** in Obtainium, add `https://github.com/JayJJJPatel/resonant-releases` (no account or token needed)
 and set the APK filter to `Resonant-TV-[0-9].*\.apk$`. Obtainium then offers each new version.
-
-**Linux:** download the new `.deb` and install it the same way; it replaces the old version and keeps
-your settings.
 
 ---
 
