@@ -16,10 +16,6 @@
 
 </div>
 
-> [!NOTE]
-> **The first public release is on its way.** Until it appears under
-> [Releases](https://github.com/JayJJJPatel/resonant-releases/releases), there is nothing to download here yet.
-
 ---
 
 ## What is Resonant?
