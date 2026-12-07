@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Download Resonant, a music player for Android phones, Android TV and Linux with bit-perfect output for lossless music.">
+  <meta name="color-scheme" content="dark">
+  <title>Download Resonant</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="download.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <img class="hero-icon" src="icon.svg" alt="" width="88" height="88">
+    <h1>Resonant</h1>
+    <p class="tagline">Your streams and your lossless library, in one player that shows its work.</p>
+    <p class="release">Version <span id="version">0.4.1</span> · <span id="date">6 December 2026</span></p>
+  </header>
+
+  <main>
+    <section class="downloads" aria-label="Downloads">
+      <article class="card" id="card-phone">
+        <p class="for-device" hidden>For this device</p>
+        <h2>📱 Android phone</h2>
+        <p class="needs">Android 8.0 or newer</p>
+        <a class="button" id="link-phone" href="https://github.com/JayJJJPatel/resonant-releases/releases/download/v0.4.1/Resonant-0.4.1.apk">
+          Download APK <span class="size" id="size-phone">202 MB</span>
+        </a>
+        <ol class="steps">
+          <li>Open the downloaded file on the phone.</li>
+          <li>Android asks once to allow <b>Install unknown apps</b> for your browser or Files app: allow it.</li>
+          <li>Tap <b>Install</b>.</li>
+        </ol>
+        <details>
+          <summary>Check the download</summary>
+          <p>SHA-256:</p>
+          <code id="sha-phone">bceef70d560b9e82b04ae8308405372fa3130109d3382f1834817d0472656885</code>
+        </details>
+      </article>
+
+      <article class="card" id="card-tv">
+        <p class="for-device" hidden>For this device</p>
+        <h2>📺 Android TV</h2>
+        <p class="needs">Android TV 8.0 or newer</p>
+        <a class="button" id="link-tv" href="https://github.com/JayJJJPatel/resonant-releases/releases/download/v0.4.1/Resonant-TV-0.4.1.apk">
+          Download TV APK <span class="size" id="size-tv">189 MB</span>
+        </a>
+        <ol class="steps">
+          <li>Easiest: install <a href="https://github.com/ImranR98/Obtainium">Obtainium</a> on the TV.</li>
+          <li>Add this as an app:<code class="block">https://github.com/JayJJJPatel/resonant-releases</code></li>
+          <li>Set the APK filter to:<code class="block">Resonant-TV-[0-9].*\.apk$</code>Obtainium then installs it and every new version.</li>
+        </ol>
+        <p class="note">Or copy the APK to the TV and open it with a file manager.</p>
+        <details>
+          <summary>Check the download</summary>
+          <p>SHA-256:</p>
+          <code id="sha-tv">09c70f3d1273ae02b039119d5d78677b5450f029e429edb69f6dbf62c60e66ce</code>
+        </details>
+      </article>
+
+      <article class="card" id="card-linux">
+        <p class="for-device" hidden>For this device</p>
+        <h2>🐧 Linux</h2>
+        <p class="needs">Ubuntu 24.04 or newer, 64-bit</p>
+        <a class="button" id="link-linux" href="https://github.com/JayJJJPatel/resonant-releases/releases/download/v0.4.1/Resonant-Linux-0.4.1-amd64.deb">
+          Download .deb <span class="size" id="size-linux">334 MB</span>
+        </a>
+        <ol class="steps">
+          <li>In the folder you downloaded it to, run:
+            <code class="block">sudo apt install ./<span id="file-linux">Resonant-Linux-0.4.1-amd64.deb</span></code></li>
+          <li>This also installs libmpv2, which plays the audio.</li>
+        </ol>
+        <details>
+          <summary>Check the download</summary>
+          <p>SHA-256:</p>
+          <code id="sha-linux">ec8e8c3460346de75e22b345e71b3d88e740f1c3d8afb5c772d9d1088caaaee8</code>
+        </details>
+        <div class="other" id="appimage" hidden>
+          <p><b>Other Linux systems</b> (Fedora, Arch, Debian 13 and similar): use the AppImage. Install libmpv first
+            (<code>sudo dnf install mpv-libs</code>, <code>sudo pacman -S mpv</code> or <code>sudo apt install libmpv2</code>),
+            then make the file executable and run it.</p>
+          <a class="button secondary" id="link-appimage" href="#">Download AppImage <span class="size" id="size-appimage"></span></a>
+          <details>
+            <summary>Check the download</summary>
+            <p>SHA-256:</p>
+            <code id="sha-appimage"></code>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <p class="windows">There is no Windows or iPhone version yet.</p>
+
+    <section class="info">
+      <h2>What you get</h2>
+      <ul>
+        <li>🎵 YouTube Music, Spotify, your own music files, your Navidrome or Jellyfin server and free lossless music from the Internet Archive, in one app</li>
+        <li>🎧 <b>Bit-perfect</b> output to USB DACs for lossless music, with a live signal path that shows every step</li>
+        <li>🎛️ Parametric EQ with AutoEq import, crossfeed, ReplayGain and a loudness scanner</li>
+        <li>🎉 <b>Listen Together</b>: a party with friends, joined with just a nickname</li>
+        <li>✨ Synced lyrics, karaoke mode, AutoMix transitions and four player styles</li>
+        <li>📶 Low data mode for mobile data</li>
+      </ul>
+
+      <h2>Updates</h2>
+      <p>You only install once. On the phone and on Linux, Resonant checks once a day and tells you when a new
+        version is out: tap <b>Download</b>, then <b>Install</b> (on Linux, enter your password). Every update must be
+        signed with Resonant's own update key, and the app ignores anything else. On the TV, Obtainium does it.</p>
+
+      <h2>Privacy</h2>
+      <p>No telemetry, no trackers, no ads. Sign-ins for streaming services stay on your device, encrypted.
+        This page loads nothing from anywhere except GitHub.</p>
+
+      <h2>Good to know</h2>
+      <p>Bit-perfect playback is for lossless sources: your own files, Navidrome/Subsonic, Jellyfin and the Internet
+        Archive. YouTube Music streams are lossy. YouTube Music and Spotify access is unofficial and can stop working at
+        any time; Resonant tells you clearly when it does. Spotify is used for your feed, library and artwork only.</p>
+
+      <h2>Free software</h2>
+      <p>Resonant is free software under the GNU General Public License, version 3 or later, built on
+        <a href="https://github.com/kushagrasinghx/BitChord">BitChord</a> by Kushagra Singh. You are entitled to the
+        exact source code of the version you received: the address to write to is in the app, under
+        <b>Settings › About › Licence</b>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Resonant is an independent project. It is not affiliated with, endorsed by or connected to YouTube, Google,
+      Spotify, Apple or JioSaavn. Resonant never bypasses DRM or copy protection.</p>
+  </footer>
+</body>
+</html>

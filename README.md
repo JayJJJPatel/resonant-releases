@@ -10,7 +10,7 @@
 
 <br/>
 
-[![Download for Android, TV and Linux](https://img.shields.io/badge/Download-Android%20%C2%B7%20TV%20%C2%B7%20Linux-f5a623?style=for-the-badge&labelColor=0d1117)](https://github.com/JayJJJPatel/resonant-releases/releases/latest)
+[![Download for Android, TV and Linux](https://img.shields.io/badge/Download-Android%20%C2%B7%20TV%20%C2%B7%20Linux-f5a623?style=for-the-badge&labelColor=0d1117)](https://jayjjjpatel.github.io/resonant-releases/)
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-f5a623?style=for-the-badge&labelColor=0d1117)](#free-software)
 [![No telemetry](https://img.shields.io/badge/telemetry-none-f5a623?style=for-the-badge&labelColor=0d1117)](#privacy)
 
@@ -39,8 +39,8 @@ the codec, sample rate, bit depth, output device and every processing step, live
 
 ## Install
 
-Every file is on the [latest release](https://github.com/JayJJJPatel/resonant-releases/releases/latest),
-each with a `.sha256` file next to it, so you can check the download.
+Every file is on the **[download page](https://jayjjjpatel.github.io/resonant-releases/)**, which always offers the newest version and
+shows each file's SHA-256, so you can check the download.
 
 | Device | File | How |
 |---|---|---|
