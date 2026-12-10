@@ -17,7 +17,7 @@
     <img class="hero-icon" src="icon.svg" alt="" width="88" height="88">
     <h1>Resonant</h1>
     <p class="tagline">Your streams and your lossless library, in one player that shows its work.</p>
-    <p class="release">Version <span id="version">0.4.2</span> · <span id="date">10 December 2026</span></p>
+    <p class="release">Version <span id="version">0.4.3</span> · <span id="date">10 December 2026</span></p>
   </header>
 
   <main>
@@ -26,7 +26,7 @@
         <p class="for-device" hidden>For this device</p>
         <h2>📱 Android phone</h2>
         <p class="needs">Android 8.0 or newer</p>
-        <a class="button" id="link-phone" href="https://github.com/JayJJJPatel/resonant-releases/releases/download/v0.4.2/Resonant-0.4.2.apk">
+        <a class="button" id="link-phone" href="https://github.com/JayJJJPatel/resonant-releases/releases/download/v0.4.3/Resonant-0.4.3.apk">
           Download APK <span class="size" id="size-phone">202 MB</span>
         </a>
         <ol class="steps">
@@ -37,7 +37,7 @@
         <details>
           <summary>Check the download</summary>
           <p>SHA-256:</p>
-          <code id="sha-phone">ebe1248649c297577e883b44d490636193ddff4aeba532603e179b92e1a8bd12</code>
+          <code id="sha-phone">e2dc9a3605e9b5100f681a557366cf2f7e6f924ba2f437326a0d52de79036088</code>
         </details>
       </article>
 
@@ -45,7 +45,7 @@
         <p class="for-device" hidden>For this device</p>
         <h2>📺 Android TV</h2>
         <p class="needs">Android TV 8.0 or newer</p>
-        <a class="button" id="link-tv" href="https://github.com/JayJJJPatel/resonant-releases/releases/download/v0.4.2/Resonant-TV-0.4.2.apk">
+        <a class="button" id="link-tv" href="https://github.com/JayJJJPatel/resonant-releases/releases/download/v0.4.3/Resonant-TV-0.4.3.apk">
           Download TV APK <span class="size" id="size-tv">189 MB</span>
         </a>
         <ol class="steps">
@@ -57,7 +57,7 @@
         <details>
           <summary>Check the download</summary>
           <p>SHA-256:</p>
-          <code id="sha-tv">2b76982949a00b155fbacbc239ca1900bbf722fd7933fb14d2c03ebad5afa590</code>
+          <code id="sha-tv">2e6d71db3f7b7011cd729c8b542abb4bc45d328aa81e01932899978f9456ca83</code>
         </details>
       </article>
 
@@ -65,28 +65,28 @@
         <p class="for-device" hidden>For this device</p>
         <h2>🐧 Linux</h2>
         <p class="needs">Ubuntu 24.04 or newer, 64-bit</p>
-        <a class="button" id="link-linux" href="https://github.com/JayJJJPatel/resonant-releases/releases/download/v0.4.2/Resonant-Linux-0.4.2-amd64.deb">
+        <a class="button" id="link-linux" href="https://github.com/JayJJJPatel/resonant-releases/releases/download/v0.4.3/Resonant-Linux-0.4.3-amd64.deb">
           Download .deb <span class="size" id="size-linux">335 MB</span>
         </a>
         <ol class="steps">
           <li>In the folder you downloaded it to, run:
-            <code class="block">sudo apt install ./<span id="file-linux">Resonant-Linux-0.4.2-amd64.deb</span></code></li>
+            <code class="block">sudo apt install ./<span id="file-linux">Resonant-Linux-0.4.3-amd64.deb</span></code></li>
           <li>This also installs libmpv2, which plays the audio.</li>
         </ol>
         <details>
           <summary>Check the download</summary>
           <p>SHA-256:</p>
-          <code id="sha-linux">5c4be0ea4891fc648af76f20dad816d1265598f50e9d1d04d79febe4c11577c8</code>
+          <code id="sha-linux">6205abd5061e9147ea195be9c16780e3a4bc9eff20f50bbbfeb6515ed6c11edf</code>
         </details>
         <div class="other" id="appimage">
           <p><b>Other Linux systems</b> (Fedora, Arch, Debian 13 and similar): use the AppImage. Install libmpv first
             (<code>sudo dnf install mpv-libs</code>, <code>sudo pacman -S mpv</code> or <code>sudo apt install libmpv2</code>),
             then make the file executable and run it.</p>
-          <a class="button secondary" id="link-appimage" href="https://github.com/JayJJJPatel/resonant-releases/releases/download/v0.4.2/Resonant-Linux-0.4.2-x86_64.AppImage">Download AppImage <span class="size" id="size-appimage">364 MB</span></a>
+          <a class="button secondary" id="link-appimage" href="https://github.com/JayJJJPatel/resonant-releases/releases/download/v0.4.3/Resonant-Linux-0.4.3-x86_64.AppImage">Download AppImage <span class="size" id="size-appimage">365 MB</span></a>
           <details>
             <summary>Check the download</summary>
             <p>SHA-256:</p>
-            <code id="sha-appimage">3caf127d0781c98b100a0579725743a3b054fe056f41b506748519f1b34a59fb</code>
+            <code id="sha-appimage">7e12dc2036f501f0217df813604cf5f3bc67304708b1a1350fa5c8170c09abc4</code>
           </details>
         </div>
       </article>
@@ -106,9 +106,11 @@
       </ul>
 
       <h2>Updates</h2>
-      <p>You only install once. On the phone and on Linux, Resonant checks once a day and tells you when a new
-        version is out: tap <b>Download</b>, then <b>Install</b> (on Linux, enter your password). Every update must be
-        signed with Resonant's own update key, and the app ignores anything else. On the TV, Obtainium does it.</p>
+      <p>You only install once. From version 0.4.3 on, the phone, the TV and Linux update themselves, the way you
+        choose in <b>Settings › About › Updates</b>: download on Wi-Fi, on any network or only when you say, and
+        install when the device is idle, as soon as nothing plays, or only when you tap (a Linux .deb always asks for
+        your password). An update never interrupts your music. Every update must be signed with Resonant's own update
+        key, and the app ignores anything else. A TV on 0.4.2 or older gets 0.4.3 itself through Obtainium or by hand.</p>
 
       <h2>Privacy</h2>
       <p>No telemetry, no trackers, no ads. Sign-ins for streaming services stay on your device, encrypted.
