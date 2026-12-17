@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Installing Resonant on Windows: troubleshooting</title><style>body{font:16px/1.55 system-ui,Segoe UI,sans-serif;max-width:60rem;margin:2rem auto;padding:0 1rem;color:#1b1b1b;background:#fff}h1{font-size:1.7rem}h2{margin-top:2rem;border-bottom:1px solid #ddd;padding-bottom:.2rem}code,pre{background:#f1f1f1;border-radius:4px;font:14px Consolas,monospace}code{padding:.05rem .25rem}pre{padding:.7rem;overflow:auto}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{border:1px solid #ccc;padding:.4rem .5rem;vertical-align:top;text-align:left}th{background:#f4f4f4}@media(prefers-color-scheme:dark){body{background:#151515;color:#e8e8e8}code,pre,th{background:#262626}th,td,h2{border-color:#444}}</style></head><body>
+<h1>Installing Resonant on Windows: troubleshooting</h1>
+<p>Plain English, no programming needed. For anyone installing the Resonant MSI on a Windows PC.</p>
+<p>Honest status: the installer has been installed, started, upgraded and removed automatically on a Windows test machine, but it has <strong>not</strong> been tried on many real home PCs with speakers or a DAC yet. If something goes wrong, this page and the diagnostics script (section 6) are how to get it fixed.</p>
+<h2>1. Before you install (2 minutes)</h2>
+<ol>
+<li><strong>Windows version.</strong> Press Win+R, type <code>winver</code>, Enter. You need <strong>Windows 10 (version 1809 or newer) or Windows 11, 64-bit</strong>. Windows 7, 8 and 32-bit Windows do not work. Windows on ARM (Surface Pro X and similar)
+ has not been tried.
+</li>
+<li><strong>Disk space.</strong> About <strong>1.5 GB free</strong> on drive C: (the MSI is about 380 MB, the installed app about 550 MB).
+</li>
+<li><strong>The file is complete and untouched.</strong> The file is large, so a broken download is the most common first
+ problem. Open PowerShell (Start, type <code>powershell</code>) and run (change the file name to yours):
+<pre>Get-FileHash "$HOME\Downloads\Resonant-0.4.4.msi" -Algorithm SHA256</pre>
+</li>
+<li><strong>Close Resonant</strong> if an older one is running, including the tray icon near the clock (right-click, Quit).
+</li>
+<li>You do <strong>not</strong> need to be an administrator. Resonant installs for your Windows account only.
+</li>
+</ol>
+<h2>2. Normal install</h2>
+<ol>
+<li>Double-click the <code>.msi</code> file.
+</li>
+<li>If a blue <strong>"Windows protected your PC"</strong> box appears, see section 3.
+</li>
+<li>One page shows the licence (GPL-3.0). Tick <strong>I accept</strong> and click <strong>Install</strong>. There is no folder question and
+ no password prompt. It takes about a minute.
+</li>
+<li>Click <strong>Finish</strong>. Start <strong>Resonant</strong> from the Start menu (folder "Resonant") or the desktop icon.
+</li>
+<li>The first start can take <strong>20 to 30 seconds</strong> before the window appears. That is normal. Wait before
+ clicking again.
+</li>
+</ol>
+<p>Where it goes: <code>%LOCALAPPDATA%\ResonantApp</code> (type that in the File Explorer address bar).</p>
+<h2>3. The blue "Windows protected your PC" box (SmartScreen)</h2>
+<p>Resonant is a small personal project and its installer is <strong>not digitally signed</strong> (a signing certificate costs money every year). Windows therefore says the publisher is unknown. That is expected and says nothing about whether the file is safe by itself; the SHA-256 check in section 1 is how you know it is the file that was published.</p>
+<ul>
+<li>Click <strong>More info</strong>, then <strong>Run anyway</strong>.
+</li>
+<li>If there is <strong>no "Run anyway" button</strong> at all, your PC has <strong>Smart App Control</strong> switched on (Windows Security &gt;
+ App &amp; browser control &gt; Smart App Control). It blocks every unsigned app and offers no way around it. Your
+ choices: turn Smart App Control off (it is your PC and your call; on many Windows versions it cannot be turned
+ back on afterwards without resetting Windows), or wait for a signed release.
+</li>
+<li>A downloaded file can also show <strong>Properties &gt; Unblock</strong> (right-click the file &gt; Properties, tick Unblock
+ at the bottom, OK) which removes the "from the internet" mark.
+</li>
+</ul>
+<h2>4. Symptom, cause, fix</h2>
+<table><thead><tr><th>What you see</th><th>Likely cause</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Double-click does nothing, no window</td><td>SmartScreen box hidden behind another window; the download is incomplete; "Windows Installer" service is stopped</td><td>Wait 30 s. Check the taskbar. Re-check the SHA-256. Win+R, <code>services.msc</code>, find "Windows Installer", Start it. Try section 5 (command line)</td></tr>
+<tr><td>"Windows protected your PC", no Run anyway</td><td>Smart App Control is on</td><td>Section 3</td></tr>
+<tr><td><strong>Error 1618</strong> "Another installation is already in progress"</td><td>Windows is busy installing something else (often Windows Update)</td><td>Wait 5 minutes, close other installers, restart the PC, try again</td></tr>
+<tr><td><strong>Error 1603</strong> "Fatal error during installation"</td><td>A generic failure: antivirus blocked it, disk full, a leftover of an old install, a folder that cannot be written</td><td>Make the log (section 5) and look for the first line with <code>Return value 3</code>. Pause antivirus for the install (section 7), free disk space, uninstall any older Resonant first (section 8)</td></tr>
+<tr><td><strong>Error 1625</strong> "blocked by system policy"</td><td>A work or school PC, or a Windows policy, forbids installing MSIs</td><td>Needs the PC's administrator. Use the portable zip if one was given to you (section 9)</td></tr>
+<tr><td><strong>Error 1638</strong> "Another version of this product is already installed"</td><td>The same version is already there (or half there)</td><td>Settings &gt; Apps &gt; Installed apps &gt; Resonant &gt; Uninstall, then install again. If it is not in the list, section 8</td></tr>
+<tr><td><strong>Error 1601 / 1719 / 1720</strong></td><td>Windows Installer service itself is broken or disabled</td><td>Restart the PC. Win+R <code>services.msc</code>, set "Windows Installer" to Manual and Start it</td></tr>
+<tr><td><strong>Error 2203 / 2755 / 1920</strong></td><td>Access or antivirus problem writing a file</td><td>Close other programs, pause antivirus, retry; send the log</td></tr>
+<tr><td>"Another version of this product is already installed" when you wanted to upgrade</td><td>Normal Windows wording for "same version": you are installing the same build again</td><td>Uninstall first (your library and settings stay), install again</td></tr>
+<tr><td>Antivirus says "threat" / the file vanishes after download</td><td>A false alarm is possible for an unsigned installer; the antivirus may have quarantined it</td><td>Check the SHA-256 of the file you downloaded matches. Restore it from the antivirus quarantine or add an exception for the file and <code>%LOCALAPPDATA%\ResonantApp</code>. If the hash does not match, delete it</td></tr>
+<tr><td>Installs, but the window opens and <strong>closes at once</strong> / nothing appears</td><td>A crash at start (graphics driver, missing file, antivirus removed a file)</td><td>Run the self-check (below). Run the diagnostics script (section 6) and send the zip</td></tr>
+<tr><td>Window is <strong>blank, black or white</strong>, or flickers</td><td>Graphics driver problem</td><td>Update the graphics driver from the PC maker or the GPU maker (Intel, AMD, NVIDIA). Restart. Try again</td></tr>
+<tr><td>Starts, but <strong>no sound</strong> or "libmpv not loaded"</td><td>The audio engine could not start: usually a missing <code>vulkan-1.dll</code> (comes with the graphics driver), or antivirus removed <code>libmpv-2.dll</code></td><td>Update the graphics driver. Check <code>%LOCALAPPDATA%\ResonantApp\app\resources\libmpv-2.dll</code> exists (if not, reinstall after allowing it in antivirus). Check the output device in Windows sound settings. Run the self-check</td></tr>
+<tr><td>Sound plays in other apps but Resonant is silent in bit-perfect mode</td><td>Another app holds the DAC in exclusive mode, or the DAC refuses the format</td><td>Close the other app. Try DSP mode in Resonant's playback mode settings. Pick the DAC explicitly in the output list</td></tr>
+<tr><td><strong>Windows Firewall</strong> asks to allow Resonant</td><td>Normal when you use Listen Together or music on your home network: Resonant then talks to other devices on your network</td><td>"Private networks" is enough. Deny it if you do not use those features; playback of your own files still works</td></tr>
+<tr><td>A Resonant link or "Open with" does not work</td><td>File types are set up by the installer; link types (<code>resonant://</code>) are not</td><td>Double-click <code>%LOCALAPPDATA%\ResonantApp\app\resources\Resonant-register.bat</code> once</td></tr>
+<tr><td>User name has accents or symbols, or the PC is in a language other than English, and it will not start</td><td>Unusual characters in the folder path are the least tested case</td><td>Run the self-check and send the diagnostics zip. This is a bug to report</td></tr>
+<tr><td>Start menu entry missing after install</td><td>The install did not complete</td><td>Section 8 (reinstall)</td></tr>
+</tbody></table>
+<p><strong>The self-check</strong> (a quick built-in health test): quit Resonant (tray icon too), press Win+R and paste:</p>
+<pre>"%LOCALAPPDATA%\ResonantApp\Resonant.exe" --self-check --window</pre>
+<p>Wait until a small window opens and closes by itself (under a minute). Then open <code>%LOCALAPPDATA%\Resonant\Logs\self-check.txt</code>. The last line says <code>Result PASS</code> or <code>Result FAIL (...)</code>. A FAIL names the part that is broken. The file holds no passwords or sign-in tokens.</p>
+<h2>5. Getting a detailed installer log</h2>
+<p>In PowerShell, in the folder with the MSI (change the file name to yours):</p>
+<pre>msiexec /i "$HOME\Downloads\Resonant-0.4.4.msi" /l*v "$env:TEMP\resonant-install.log"</pre>
+<p>Run it again as it failed, then open <code>%TEMP%\resonant-install.log</code> (type <code>%TEMP%</code> in the File Explorer address bar). Search for <code>Return value 3</code>: the lines just above it name the real problem. The log is large (a few MB). Do not post it publicly without reading it; it holds folder names.</p>
+<h2>6. One-click diagnostics for sending to the developer</h2>
+<p><a href="collect-diagnostics.ps1"><code>collect-diagnostics.ps1</code></a> (right-click, "Save link as", into your Downloads folder; it is plain text you can read first) makes <strong>one zip on your Desktop</strong>. It is read-only: it collects the Windows version, whether Resonant is installed, the last lines of the installer log and of Resonant's own log, matching Event Viewer errors and any antivirus detections. It hides your Windows user name and removes password and token-like text. It does <strong>not</strong> read your library, settings, sign-ins or Credential Manager. Run:</p>
+<pre>powershell -NoProfile -ExecutionPolicy Bypass -File "$HOME\Downloads\collect-diagnostics.ps1"</pre>
+<p>If Windows says the script is blocked, run <code>Unblock-File "$HOME\Downloads\collect-diagnostics.ps1"</code> first. Open the zip and read it before sending if you like. For a full installer log, make it first (section 5).</p>
+<h2>7. Antivirus and quarantine</h2>
+<p>Unsigned installers that contain a Java runtime and native audio libraries are sometimes flagged by antivirus by mistake. If Windows Security shows a detection: open Windows Security &gt; Virus &amp; threat protection &gt; Protection history, and see which file. If it is the MSI or something inside <code>%LOCALAPPDATA%\ResonantApp</code>, and the SHA-256 matches (section 1), choose <strong>Restore</strong> and <strong>Allow on device</strong>, or add a folder exclusion for <code>%LOCALAPPDATA%\ResonantApp</code>. Then reinstall. If the SHA-256 does not match, do not allow it.</p>
+<h2>8. Clean uninstall and reinstall</h2>
+<ol>
+<li>Quit Resonant (tray icon: right-click, Quit).
+</li>
+<li>If you ever ran <code>Resonant-register.bat</code>, run <code>%LOCALAPPDATA%\ResonantApp\app\resources\Resonant-unregister.bat</code>.
+</li>
+<li>Settings &gt; Apps &gt; Installed apps &gt; <strong>Resonant</strong> &gt; Uninstall. This removes the program, the Start menu entry and
+ the desktop icon. <strong>Your library, settings and sign-ins stay.</strong>
+</li>
+<li>If Resonant is not in the list but the install is stuck, or you want a completely fresh start, in PowerShell:
+<pre>Remove-Item -Recurse -Force "$env:LOCALAPPDATA\ResonantApp"</pre>
+</li>
+<li>For a <strong>fully clean slate</strong> (this deletes your Resonant library data and settings) also delete
+ <code>%LOCALAPPDATA%\Resonant</code>, <code>%USERPROFILE%\.javacpp\cache</code>, <code>%USERPROFILE%\.skiko</code>, <code>%USERPROFILE%\.openjfx</code>.
+ Sign-ins live in Credential Manager (Control Panel &gt; Credential Manager &gt; Windows Credentials, entries starting
+ <code>Resonant/</code>). Settings are in the registry key <code>HKEY_CURRENT_USER\Software\JavaSoft\Prefs\com\resonant\desktop</code>.
+</li>
+<li>Install the MSI again (section 2).
+</li>
+</ol>
+<p><strong>Updating</strong> later: quit Resonant (and its tray icon), then run the newer MSI. Your data stays. Do not install an older MSI over a newer one.</p>
+<h2>9. Fallback: the portable zip (if one is offered)</h2>
+<p>A portable zip (about 390 MB) exists for testers: it needs no installer, no Windows Installer service and no installation rights. Unzip the whole folder somewhere you can write (Desktop or <code>D:\Apps</code>, <strong>not</strong> from inside the zip), double-click <code>Resonant.bat</code>. <code>Resonant-self-check.bat</code> in the same folder runs the self-check. It has fewer features (no volume-flyout media card, DSP mode through Java Sound, no Automix analyser) and has had even less real-PC testing. There is no per-user MSI variant beyond the normal MSI: the normal MSI is already per-user.</p>
+<h2>10. Where things are</h2>
+<table><thead><tr><th>What</th><th>Where</th></tr></thead><tbody>
+<tr><td>The program</td><td><code>%LOCALAPPDATA%\ResonantApp</code></td></tr>
+<tr><td>Resonant's own logs</td><td><code>%LOCALAPPDATA%\Resonant\Logs\desktop.log</code> and <code>self-check.txt</code></td></tr>
+<tr><td>Library data, caches</td><td><code>%LOCALAPPDATA%\Resonant\Data</code> and <code>\Cache</code></td></tr>
+<tr><td>Settings</td><td>Registry: <code>HKEY_CURRENT_USER\Software\JavaSoft\Prefs\com\resonant\desktop</code></td></tr>
+<tr><td>Passwords and sign-in tokens</td><td>Windows Credential Manager, entries <code>Resonant/...</code> (never in a file)</td></tr>
+<tr><td>Downloaded songs</td><td><code>%USERPROFILE%\Music\Resonant</code></td></tr>
+<tr><td>Installer log you made</td><td><code>%TEMP%\resonant-install.log</code></td></tr>
+</tbody></table>
+</body></html>
