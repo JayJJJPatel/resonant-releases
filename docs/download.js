@@ -14,11 +14,13 @@ const FILES = {
   tv: /^Resonant-TV-\d[^/]*\.apk$/,
   linux: /^Resonant-Linux-\d[^/]*-amd64\.deb$/,
   appimage: /^Resonant-Linux-\d[^/]*-x86_64\.AppImage$/,
+  windows: /^Resonant-Windows-\d[^/]*-x64\.msi$/,
 };
 
 function deviceKind() {
   const agent = navigator.userAgent;
   if (/Android/i.test(agent)) return /\bTV\b|AFT|BRAVIA|GoogleTV|SMART-TV/i.test(agent) ? "tv" : "phone";
+  if (/Windows/i.test(agent)) return "windows";
   if (/Linux/i.test(agent) && !/CrOS/.test(agent)) return "linux";
   return null;
 }
